@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO -->
+    <title>DeepSea Labs</title>
+    <meta name="description" content="Free Android utility apps by DeepSea Labs: Ruler &amp; Measuring Tape, Teleprompter for Video, Battery Buddy, Night Screen, Camera Detector, Sleep Sounds and Water Reminder. Simple, lightweight, and free to download." />
+    <meta name="keywords" content="Android utility apps, free tools, ruler app, measuring tape, teleprompter, battery health, night screen, blue light filter, hidden camera detector, sleep sounds, water reminder, DeepSea Labs" />
+    <meta name="author" content="DeepSea Labs" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://tools.born2win.online/" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="DeepSea Labs" />
+    <meta property="og:title" content="DeepSea Labs — Handy Tools for Everyday Life" />
+    <meta property="og:description" content="Seven free, lightweight Android tools: Ruler, Teleprompter, Battery Buddy, Night Screen, Camera Detector, Sleep Sounds and Water Reminder." />
+    <meta property="og:url" content="https://tools.born2win.online/" />
+    <meta property="og:image" content="https://tools.born2win.online/icons/ruler.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="DeepSea Labs utility apps collection" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DeepSea Labs — Handy Tools for Everyday Life" />
+    <meta name="twitter:description" content="Seven free, lightweight Android tools for measurement, video, battery, eye care, security and wellness." />
+    <meta name="twitter:image" content="https://tools.born2win.online/icons/ruler.png" />
+
+    <!-- Mobile / PWA -->
+    <meta name="theme-color" content="#5B6FE6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="DeepSea Labs" />
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://play.google.com" />
+    <link rel="dns-prefetch" href="https://play.google.com" />
+
+    <style>
+        /* ===== Reset & Variables ===== */
+        :root {
+            --primary: #5B6FE6;
+            --primary-dark: #4A5CD4;
+            --primary-light: #EEF0FD;
+            --bg: #F8F9FC;
+            --card-bg: #FFFFFF;
+            --text: #2D3142;
+            --text-secondary: #6B7085;
+            --text-muted: #9CA0B0;
+            --border: #E8ECF2;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.04);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+            --shadow-xl: 0 20px 60px rgba(0,0,0,0.10), 0 8px 20px rgba(0,0,0,0.05);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        /* ===== Navigation ===== */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid transparent;
+            transition: all var(--transition);
+        }
+
+        .nav.scrolled {
+            border-bottom-color: var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), #7B8AF0);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            font-weight: 500;
+            transition: color var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--primary);
+            border-radius: 1px;
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 140px 24px 80px;
+            position: relative;
+            overflow: hidden;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%; left: -10%;
+            width: 120%; height: 160%;
+            background:
+                radial-gradient(ellipse 700px 500px at 15% 40%, rgba(91, 111, 230, 0.07), transparent),
+                radial-gradient(ellipse 600px 450px at 85% 30%, rgba(91, 111, 230, 0.05), transparent),
+                radial-gradient(ellipse 500px 400px at 50% 90%, rgba(91, 111, 230, 0.04), transparent);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text { max-width: 540px; }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary), #7B8AF0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 36px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all var(--transition);
+            box-shadow: 0 4px 20px rgba(91, 111, 230, 0.3);
+        }
+
+        .hero-cta:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 6px 28px rgba(91, 111, 230, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .hero-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color var(--transition);
+        }
+
+        .hero-cta-secondary:hover { color: var(--primary); }
+
+        .hero-stats { display: flex; gap: 40px; }
+        .hero-stat { text-align: left; }
+        .hero-stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+        .hero-stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Hero Visual - 7 App Icons around brand center */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 420px;
+        }
+
+        .hero-app-collage {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-app-collage::before {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(91, 111, 230, 0.08), transparent 70%);
+            border-radius: 50%;
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .hero-center-mark {
+            position: relative;
+            z-index: 2;
+            width: 96px;
+            height: 96px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--primary), #7B8AF0);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero-center-mark strong {
+            font-size: 2rem;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .hero-center-mark span {
+            font-size: 0.55rem;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+
+        .hero-app-icon {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 76px;
+            height: 76px;
+            margin: -38px 0 0 -38px;
+            border-radius: 19px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            background: white;
+            transform: rotate(var(--angle)) translateY(-140px) rotate(calc(-1 * var(--angle)));
+            transition: box-shadow 0.35s;
+            animation: floatIcon 5s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        .hero-app-icon a { display: block; width: 100%; height: 100%; }
+
+        .hero-app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-app-icon:hover {
+            scale: 1.15;
+            box-shadow: 0 16px 48px rgba(91, 111, 230, 0.28);
+            z-index: 10;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -6px; }
+        }
+
+        .hero-app-label {
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .hero-app-icon:hover .hero-app-label { opacity: 1; }
+
+        /* ===== About ===== */
+        .about { padding: 80px 24px; }
+        .about-inner { max-width: 1100px; margin: 0 auto; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .about-text h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .about-feature {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: all var(--transition);
+        }
+        .about-feature:hover {
+            box-shadow: var(--shadow-md);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+        .about-feature-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+        .about-feature h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+        .about-feature p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* ===== Apps ===== */
+        .apps { padding: 80px 24px; background: white; }
+        .apps-inner { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            max-width: 560px;
+            line-height: 1.8;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .app-card {
+            background: var(--bg);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px 24px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            color: inherit;
+        }
+        .app-card:hover {
+            background: var(--card-bg);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--border);
+            transform: translateY(-6px);
+        }
+        .app-card-icon {
+            width: 84px;
+            height: 84px;
+            margin-bottom: 16px;
+            border-radius: 21px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .app-card:hover .app-card-icon {
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.05);
+        }
+        .app-card-icon img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .app-card-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text);
+            line-height: 1.35;
+        }
+        .app-card-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            color: var(--primary);
+            padding: 3px 12px;
+            background: var(--primary-light);
+            border-radius: 100px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .app-card-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+        .app-card-badge {
+            display: inline-block;
+            height: 38px;
+            transition: opacity 0.2s;
+            opacity: 0.8;
+        }
+        .app-card:hover .app-card-badge { opacity: 1; }
+        .app-card-badge img { height: 100%; width: auto; }
+
+        /* ===== FAQ ===== */
+        .faq { padding: 60px 24px; background: var(--bg); }
+        .faq-inner { max-width: 800px; margin: 0 auto; }
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 36px;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: all var(--transition);
+        }
+        .faq-item:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
+        }
+        .faq-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+        .faq-item p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; margin: 0; }
+
+        /* ===== Privacy & Contact ===== */
+        .info { padding: 80px 24px; background: white; }
+        .info-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+        .info-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            transition: all var(--transition);
+        }
+        .info-card:hover { box-shadow: var(--shadow-md); }
+        .info-card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        .info-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+        .info-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; }
+        .info-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: gap var(--transition);
+        }
+        .info-link:hover { gap: 10px; }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: var(--text);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 48px 24px 32px;
+        }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .footer-copy { font-size: 0.85rem; }
+        .footer-links { display: flex; gap: 24px; list-style: none; }
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color var(--transition);
+        }
+        .footer-links a:hover { color: white; }
+
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { opacity: 0; animation: fadeInUp 0.6s ease forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .nav-links { gap: 16px; }
+            .nav-links a { font-size: 0.8rem; }
+            .hero { padding: 120px 20px 72px; min-height: auto; }
+            .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .hero-text { max-width: 100%; }
+            .hero h1 { font-size: 2rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .hero-actions { justify-content: center; }
+            .hero-stats { gap: 24px; flex-wrap: wrap; justify-content: center; }
+            .hero-stat { text-align: center; }
+            .hero-stat-number { font-size: 1.5rem; }
+            .hero-visual { min-height: 340px; }
+            .hero-app-collage { width: 320px; height: 320px; }
+            .hero-app-icon {
+                width: 60px; height: 60px;
+                margin: -30px 0 0 -30px;
+                border-radius: 15px;
+                transform: rotate(var(--angle)) translateY(-118px) rotate(calc(-1 * var(--angle)));
+            }
+            .hero-center-mark { width: 78px; height: 78px; }
+            .hero-center-mark strong { font-size: 1.6rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .about-features { grid-template-columns: 1fr; }
+            .app-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+            .faq-grid { grid-template-columns: 1fr; }
+            .info-inner { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.7rem; }
+            .footer-inner { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 0.75rem; }
+            .nav-logo span:last-child { display: none; }
+            .hero h1 { font-size: 1.7rem; }
+            .hero-app-collage { width: 270px; height: 270px; }
+            .hero-app-icon {
+                width: 52px; height: 52px;
+                margin: -26px 0 0 -26px;
+                border-radius: 13px;
+                transform: rotate(var(--angle)) translateY(-100px) rotate(calc(-1 * var(--angle)));
+            }
+            .hero-center-mark { width: 66px; height: 66px; border-radius: 18px; }
+            .hero-center-mark strong { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="nav-logo-icon">D</span>
+                <span>DeepSea Labs</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#apps">Apps</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <span class="hero-badge animate-in">Simple · Useful · Free</span>
+                <h1 class="animate-in delay-1">
+                    Handy <span class="highlight">Tools for Everyday Life</span>
+                </h1>
+                <p class="hero-subtitle animate-in delay-2">
+                    DeepSea Labs builds lightweight, practical Android utilities that just work. From measuring and video recording to battery care, eye comfort, security and wellness — seven free tools, all in one place.
+                </p>
+                <div class="hero-actions animate-in delay-3">
+                    <a href="#apps" class="hero-cta">
+                        Explore All Apps
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#privacy" class="hero-cta-secondary">
+                        Privacy Policy
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                    </a>
+                </div>
+                <div class="hero-stats animate-in delay-4">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">7</div>
+                        <div class="hero-stat-label">Utility Apps</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">100%</div>
+                        <div class="hero-stat-label">Free to Download</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">Light</div>
+                        <div class="hero-stat-label">Fast &amp; Simple</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual animate-in delay-2">
+                <div class="hero-app-collage">
+                    <div class="hero-center-mark">
+                        <strong>D</strong>
+                        <span>DeepSea Labs</span>
+                    </div>
+                    <div class="hero-app-icon" style="--angle: 0deg; animation-delay: 0s;">
+                        <a href="https://play.google.com/store/apps/details?id=relax.sleep.white.noise" target="_blank" rel="noopener"><img src="icons/relax.png" alt="Sleep Sounds" loading="lazy" /></a>
+                        <span class="hero-app-label">Sleep Sounds</span>
+                    </div>
+                    <div class="hero-app-icon" style="--angle: 51.43deg; animation-delay: 0.5s;">
+                        <a href="https://play.google.com/store/apps/details?id=eye.care.light.filter" target="_blank" rel="noopener"><img src="icons/night.png" alt="Night Screen" loading="lazy" /></a>
+                        <span class="hero-app-label">Night Screen</span>
+                    </div>
+                    <div class="hero-app-icon" style="--angle: 102.86deg; animation-delay: 1s;">
+                        <a href="https://play.google.com/store/apps/details?id=hidden.spy.camera.detector" target="_blank" rel="noopener"><img src="icons/camera_detector.png" alt="Camera Detector" loading="lazy" /></a>
+                        <span class="hero-app-label">Camera Detector</span>
+                    </div>
+                    <div class="hero-app-icon" style="--angle: 154.29deg; animation-delay: 1.5s;">
+                        <a href="https://play.google.com/store/apps/details?id=ruler.protractor.meter" target="_blank" rel="noopener"><img src="icons/ruler.png" alt="Ruler" loading="lazy" /></a>
+                        <span class="hero-app-label">Ruler</span>
+                    </div>
+                    <div class="hero-app-icon" style="--angle: 205.71deg; animation-delay: 2s;">
+                        <a href="https://play.google.com/store/apps/details?id=water.reminder.tracker" target="_blank" rel="noopener"><img src="icons/water.png" alt="Water Reminder" loading="lazy" /></a>
+                        <span class="hero-app-label">Water Reminder</span>
+                    </div>
+                    <div class="hero-app-icon" style="--angle: 257.14deg; animation-delay: 2.5s;">
+                        <a href="https://play.google.com/store/apps/details?id=battery.buddy.health" target="_blank" rel="noopener"><img src="icons/battery.png" alt="Battery Buddy" loading="lazy" /></a>
+                        <span class="hero-app-label">Battery Buddy</span>
+                    </div>
+                    <div class="hero-app-icon" style="--angle: 308.57deg; animation-delay: 3s;">
+                        <a href="https://play.google.com/store/apps/details?id=live.video.teleprompter" target="_blank" rel="noopener"><img src="icons/prompter.png" alt="Teleprompter for Video" loading="lazy" /></a>
+                        <span class="hero-app-label">Teleprompter</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-inner">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span class="section-label">About Us</span>
+                    <h2>Practical tools,<br/>built with care</h2>
+                    <p>At DeepSea Labs, we believe the best utility apps stay out of your way. No clutter, no complicated setup — just clean, reliable tools that solve everyday problems and get out of the way when you're done.</p>
+                    <p>Every app is designed with a focus on simplicity, speed, and respect for your privacy. Download what you need, use it when you need it.</p>
+                </div>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🪶</div>
+                        <h4>Lightweight</h4>
+                        <p>Small installs, fast startup, low battery use</p>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🎯</div>
+                        <h4>Focused</h4>
+                        <p>One clear job, done well</p>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✨</div>
+                        <h4>Clean Design</h4>
+                        <p>Simple, intuitive interfaces</p>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🔒</div>
+                        <h4>Privacy First</h4>
+                        <p>We respect your data and your device</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apps -->
+    <section class="apps" id="apps">
+        <div class="apps-inner">
+            <span class="section-label">Our Apps</span>
+            <h2 class="section-title">Seven tools for your daily routine</h2>
+            <p class="section-desc">All free on Google Play. Pick the ones you need — no account, no subscription.</p>
+
+            <div class="app-grid">
+                <!-- 1. Sleep Sounds -->
+                <a href="https://play.google.com/store/apps/details?id=relax.sleep.white.noise" target="_blank" rel="noopener" class="app-card">
+                    <div class="app-card-icon"><img src="icons/relax.png" alt="Sleep Sounds app icon" loading="lazy" /></div>
+                    <div class="app-card-name">Sleep Sounds</div>
+                    <span class="app-card-tag">Relaxation</span>
+                    <p class="app-card-desc">Helps you relax and fall asleep with calming white noise.</p>
+                    <div class="app-card-badge"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" /></div>
+                </a>
+
+                <!-- 2. Night Screen -->
+                <a href="https://play.google.com/store/apps/details?id=eye.care.light.filter" target="_blank" rel="noopener" class="app-card">
+                    <div class="app-card-icon"><img src="icons/night.png" alt="Night Screen app icon" loading="lazy" /></div>
+                    <div class="app-card-name">Night Screen</div>
+                    <span class="app-card-tag">Eye Care</span>
+                    <p class="app-card-desc">Dim the screen and reduce blue light to protect your eyes.</p>
+                    <div class="app-card-badge"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" /></div>
+                </a>
+
+                <!-- 3. Camera Detector -->
+                <a href="https://play.google.com/store/apps/details?id=hidden.spy.camera.detector" target="_blank" rel="noopener" class="app-card">
+                    <div class="app-card-icon"><img src="icons/camera_detector.png" alt="Camera Detector app icon" loading="lazy" /></div>
+                    <div class="app-card-name">Camera Detector</div>
+                    <span class="app-card-tag">Security</span>
+                    <p class="app-card-desc">Detect hidden cameras around you for greater peace of mind.</p>
+                    <div class="app-card-badge"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" /></div>
+                </a>
+
+                <!-- 4. Ruler -->
+                <a href="https://play.google.com/store/apps/details?id=ruler.protractor.meter" target="_blank" rel="noopener" class="app-card">
+                    <div class="app-card-icon"><img src="icons/ruler.png" alt="Ruler app icon" loading="lazy" /></div>
+                    <div class="app-card-name">Ruler</div>
+                    <span class="app-card-tag">Measurement</span>
+                    <p class="app-card-desc">Accurate ruler and measuring tape app for quick measurements.</p>
+                    <div class="app-card-badge"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" /></div>
+                </a>
+
+                <!-- 5. Water Reminder -->
+                <a href="https://play.google.com/store/apps/details?id=water.reminder.tracker" target="_blank" rel="noopener" class="app-card">
+                    <div class="app-card-icon"><img src="icons/water.png" alt="Water Reminder app icon" loading="lazy" /></div>
+                    <div class="app-card-name">Water Reminder</div>
+                    <span class="app-card-tag">Health</span>
+                    <p class="app-card-desc">Track daily water intake and get reminders to stay hydrated.</p>
+                    <div class="app-card-badge"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" /></div>
+                </a>
+
+                <!-- 6. Battery Buddy -->
+                <a href="https://play.google.com/store/apps/details?id=battery.buddy.health" target="_blank" rel="noopener" class="app-card">
+                    <div class="app-card-icon"><img src="icons/battery.png" alt="Battery Buddy app icon" loading="lazy" /></div>
+                    <div class="app-card-name">Battery Buddy</div>
+                    <span class="app-card-tag">Utilities</span>
+                    <p class="app-card-desc">Check battery health, charging status and set battery alarms.</p>
+                    <div class="app-card-badge"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" /></div>
+                </a>
+
+                <!-- 7. Teleprompter for Video -->
+                <a href="https://play.google.com/store/apps/details?id=live.video.teleprompter" target="_blank" rel="noopener" class="app-card">
+                    <div class="app-card-icon"><img src="icons/prompter.png" alt="Teleprompter for Video app icon" loading="lazy" /></div>
+                    <div class="app-card-name">Teleprompter for Video</div>
+                    <span class="app-card-tag">Video</span>
+                    <p class="app-card-desc">Read scripts smoothly while recording video or live-streaming.</p>
+                    <div class="app-card-badge"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" /></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="faq-inner">
+            <span class="section-label">FAQ</span>
+            <h2 class="section-title">Frequently asked questions</h2>
+            <p class="section-desc">Quick answers about our apps.</p>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>Are these apps free?</h4>
+                    <p>Yes. Every app from DeepSea Labs is free to download and use on Google Play, with no subscription required.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Which devices are supported?</h4>
+                    <p>All our tools are built for Android devices running Android 7.0 or higher and are available on Google Play.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What units does the Ruler app support?</h4>
+                    <p>Ruler provides accurate measurements in centimeters, inches and millimeters, and includes a protractor for angles.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How does Night Screen protect my eyes?</h4>
+                    <p>Night Screen dims your display and applies a warm color filter to reduce blue light, making nighttime reading more comfortable.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I use the Teleprompter while recording?</h4>
+                    <p>Yes. Teleprompter for Video lets you read scrolling scripts during video recording and live-streaming, with adjustable speed and text size.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do these apps collect my personal data?</h4>
+                    <p>No. Our tools are designed to work on-device with minimal permissions. See our Privacy Policy for full details.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy & Contact -->
+    <section class="info" id="info">
+        <div class="info-inner">
+            <div class="info-card" id="privacy">
+                <div class="info-card-icon">🔐</div>
+                <h3>Privacy Policy</h3>
+                <p>We respect your privacy and never misuse your data. Read our full privacy policy to see how we handle and protect information.</p>
+                <a href="https://sites.google.com/view/finger-private/" target="_blank" rel="noopener" class="info-link">Read Full Policy <span>→</span></a>
+            </div>
+            <div class="info-card" id="contact">
+                <div class="info-card-icon">✉️</div>
+                <h3>Contact Us</h3>
+                <p>Questions, feedback, or collaboration? Drop us an email and we'll get back to you promptly.</p>
+                <a href="mailto:finger.help0221@gmail.com" class="info-link">finger.help0221@gmail.com <span>→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="nav-logo-icon" style="background: rgba(255,255,255,0.15); width: 28px; height: 28px; border-radius: 8px; font-size: 0.85rem;">D</span>
+                DeepSea Labs
+            </div>
+            <div class="footer-copy">&copy; 2026 DeepSea Labs. All rights reserved.</div>
+            <ul class="footer-links">
+                <li><a href="https://born2win.online/" target="_blank" rel="noopener">Learning Apps</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 10);
+        });
+    </script>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://tools.born2win.online/#org",
+                "name": "DeepSea Labs",
+                "url": "https://tools.born2win.online",
+                "description": "Developer of lightweight, practical Android utility apps including Ruler, Teleprompter, Battery Buddy, Night Screen, Camera Detector, Sleep Sounds and Water Reminder.",
+                "email": "finger.help0221@gmail.com",
+                "sameAs": ["https://born2win.online/"]
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Sleep Sounds",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Android",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Helps you relax and fall asleep with calming white noise.",
+                "url": "https://play.google.com/store/apps/details?id=relax.sleep.white.noise",
+                "author": { "@id": "https://tools.born2win.online/#org" }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Night Screen",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Android",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Dim the screen and reduce blue light to protect your eyes.",
+                "url": "https://play.google.com/store/apps/details?id=eye.care.light.filter",
+                "author": { "@id": "https://tools.born2win.online/#org" }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Camera Detector",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Android",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Detect hidden cameras around you.",
+                "url": "https://play.google.com/store/apps/details?id=hidden.spy.camera.detector",
+                "author": { "@id": "https://tools.born2win.online/#org" }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Ruler",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Android",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Accurate ruler, measuring tape and protractor app.",
+                "url": "https://play.google.com/store/apps/details?id=ruler.protractor.meter",
+                "author": { "@id": "https://tools.born2win.online/#org" }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Water Reminder",
+                "applicationCategory": "HealthApplication",
+                "operatingSystem": "Android",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Track daily water intake and get reminders to drink.",
+                "url": "https://play.google.com/store/apps/details?id=water.reminder.tracker",
+                "author": { "@id": "https://tools.born2win.online/#org" }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Battery Buddy",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Android",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Check battery health, charging status and set battery alarms.",
+                "url": "https://play.google.com/store/apps/details?id=battery.buddy.health",
+                "author": { "@id": "https://tools.born2win.online/#org" }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Teleprompter for Video",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Android",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                "description": "Teleprompter for video recording and live-streaming.",
+                "url": "https://play.google.com/store/apps/details?id=live.video.teleprompter",
+                "author": { "@id": "https://tools.born2win.online/#org" }
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://tools.born2win.online/#website",
+                "url": "https://tools.born2win.online",
+                "name": "DeepSea Labs — Utility Apps",
+                "description": "Free Android utility apps by DeepSea Labs.",
+                "publisher": { "@id": "https://tools.born2win.online/#org" },
+                "inLanguage": "en"
+            }
+        ]
+    }
+    </script>
+
+</body>
+</html>

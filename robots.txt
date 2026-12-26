@@ -1,0 +1,7 @@
+# https://tools.born2win.online/robots.txt
+# DeepSea Labs — Utility Apps official site
+
+User-agent: *
+Allow: /
+
+Sitemap: https://tools.born2win.online/sitemap.xml
