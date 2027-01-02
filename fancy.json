@@ -50,11 +50,11 @@
       "icon_url": "https://tools.born2win.online/icons/lux.png"
     },
     {
-      "pkg": "qr.scanner.generator",
-      "title": "QR Code Scanner",
-      "desc": "Scan and generate QR codes",
-      "icon": "qr_code_scanner",
-      "icon_url": "https://tools.born2win.online/icons/qr_code_scanner.png"
+      "pkg": "led.text.banner",
+      "title": "LED Banner",
+      "desc": "Display scrolling LED banner messages on your screen",
+      "icon": "led",
+      "icon_url": "https://tools.born2win.online/icons/led.png"
     },
     {
       "pkg": "ruler.protractor.meter",
@@ -64,11 +64,11 @@
       "icon_url": "https://tools.born2win.online/icons/ruler.png"
     },
     {
-      "pkg": "led.text.banner",
-      "title": "LED Banner",
-      "desc": "Display scrolling LED banner messages on your screen",
-      "icon": "led",
-      "icon_url": "https://tools.born2win.online/icons/led.png"
+      "pkg": "qr.scanner.generator",
+      "title": "QR Code Scanner",
+      "desc": "Scan and generate QR codes",
+      "icon": "qr_code_scanner",
+      "icon_url": "https://tools.born2win.online/icons/qr_code_scanner.png"
     }
   ]
 }
