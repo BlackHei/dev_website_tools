@@ -1,0 +1,74 @@
+{
+  "apps": [
+    {
+      "pkg": "live.video.teleprompter",
+      "title": "Teleprompter for Video",
+      "desc": "Teleprompter for video recording, live-streaming.",
+      "icon": "prompter",
+      "icon_url": "https://tools.born2win.online/icons/prompter.png"
+    },
+    {
+      "pkg": "time.until.countdown",
+      "title": "Time Until",
+      "desc": "Countdown to the dates that matter to you",
+      "icon": "time_until",
+      "icon_url": "https://tools.born2win.online/icons/time_until.png"
+    },
+    {
+      "pkg": "eye.care.light.filter",
+      "title": "Night Screen",
+      "desc": "Dim the screen and reduce blue light for your eyes",
+      "icon": "night",
+      "icon_url": "https://tools.born2win.online/icons/night.png"
+    },
+    {
+      "pkg": "hidden.spy.camera.detector",
+      "title": "Camera Detector",
+      "desc": "Detect hidden cameras around you",
+      "icon": "camera_detector",
+      "icon_url": "https://tools.born2win.online/icons/camera_detector.png"
+    },
+    {
+      "pkg": "battery.buddy.health",
+      "title": "Battery Buddy",
+      "desc": "Check battery health, charging status and set battery alarms",
+      "icon": "battery",
+      "icon_url": "https://tools.born2win.online/icons/battery.png"
+    },
+    {
+      "pkg": "water.reminder.tracker",
+      "title": "Water Reminder",
+      "desc": "Track daily water intake and remind you to drink",
+      "icon": "water",
+      "icon_url": "https://tools.born2win.online/icons/water.png"
+    },
+    {
+      "pkg": "light.lux.meter",
+      "title": "Lux",
+      "desc": "Measure ambient light level with your camera",
+      "icon": "lux",
+      "icon_url": "https://tools.born2win.online/icons/lux.png"
+    },
+    {
+      "pkg": "qr.scanner.generator",
+      "title": "QR Code Scanner",
+      "desc": "Scan and generate QR codes",
+      "icon": "qr_code_scanner",
+      "icon_url": "https://tools.born2win.online/icons/qr_code_scanner.png"
+    },
+    {
+      "pkg": "ruler.protractor.meter",
+      "title": "Ruler",
+      "desc": "Accurate ruler and measuring tape app",
+      "icon": "ruler",
+      "icon_url": "https://tools.born2win.online/icons/ruler.png"
+    },
+    {
+      "pkg": "led.text.banner",
+      "title": "LED Banner",
+      "desc": "Display scrolling LED banner messages on your screen",
+      "icon": "led",
+      "icon_url": "https://tools.born2win.online/icons/led.png"
+    }
+  ]
+}
